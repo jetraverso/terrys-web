@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- terrysburgers.com/cancelar/?c=<código> → el cliente ve su reserva y la cancela.
+       El link va en el WhatsApp de confirmación (admin y update.terrysburgers.com).
+       Funciones de Supabase: web_reserva_ver / web_cancelar_reserva (schema.sql parte 35). -->
+  <title>Tu reserva · Terry's Burgers</title>
+  <meta name="robots" content="noindex" />
+  <meta property="og:site_name" content="Terry's Burgers" />
+  <meta property="og:title" content="Tu reserva en Terry's Burgers" />
+  <meta property="og:description" content="Mirá los datos de tu reserva o cancelala si no podés venir." />
+  <meta property="og:image" content="https://terrysburgers.com/assets/img/local.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    @font-face{ font-family:"Bernard MT Condensed"; src:url("/assets/fonts/BernardMTCondensed.ttf") format("truetype"); font-display:swap; }
+    :root{ --bg:#0a0a0a; --fg:#f5f5f5; --muted:rgba(245,245,245,.72); --muted2:rgba(245,245,245,.52); --line:rgba(245,245,245,.14); --rojo:#ff6b5e; --verde:#3ecf74; --naranja:#f0a63a; }
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; min-height:100%; }
+    body{ background:var(--bg); color:var(--fg); font-family:Montserrat,system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; padding:32px 16px 48px; min-height:100svh; }
+    a{ color:inherit; }
+    .marca{ font-family:"Bernard MT Condensed",Impact,sans-serif; font-size:34px; letter-spacing:.5px; text-decoration:none; margin:8px 0 28px; line-height:1; }
+    .card{ width:100%; max-width:440px; border:1px solid var(--line); border-radius:22px; background:rgba(245,245,245,.04); padding:26px 22px 24px; }
+    .eyebrow{ font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted2); font-weight:600; }
+    h1{ font-size:24px; font-weight:800; margin:10px 0 18px; line-height:1.2; }
+    .datos{ border-top:1px solid var(--line); }
+    .fila{ display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); font-size:15px; }
+    .fila span:first-child{ color:var(--muted2); }
+    .fila b{ font-weight:600; text-align:right; }
+    .fila b::first-letter{ text-transform:uppercase; }
+    .estado{ display:inline-block; padding:3px 10px; border-radius:999px; font-size:13px; font-weight:600; }
+    .e-confirmada{ background:rgba(62,207,116,.16); color:var(--verde); }
+    .e-pendiente{ background:rgba(240,166,58,.16); color:var(--naranja); }
+    .e-cancelada,.e-rechazada{ background:rgba(255,107,94,.14); color:var(--rojo); }
+    p{ color:var(--muted); font-size:14.5px; line-height:1.55; margin:18px 0 0; }
+    .btn{ display:block; width:100%; margin-top:22px; padding:15px 18px; border-radius:999px; font:600 15px Montserrat,system-ui,sans-serif; cursor:pointer; text-align:center; text-decoration:none; border:1px solid var(--line); background:rgba(245,245,245,.06); color:var(--fg); }
+    .btn:disabled{ opacity:.5; cursor:default; }
+    .btn--rojo{ background:var(--rojo); border-color:var(--rojo); color:#1a0503; }
+    .btn--claro{ background:var(--fg); border-color:var(--fg); color:var(--bg); }
+    .duda{ display:none; }
+    .duda.on{ display:block; }
+    .msg{ color:var(--rojo); font-size:14px; min-height:1em; }
+    .pie{ margin-top:22px; font-size:13px; color:var(--muted2); text-align:center; line-height:1.6; }
+  </style>
+</head>
+<body>
+  <a class="marca" href="/">TERRY'S BURGERS</a>
+  <main class="card" id="caja" aria-live="polite">
+    <div class="eyebrow">Tu reserva</div>
+    <h1>Cargando…</h1>
+  </main>
+  <div class="pie">¿Dudas? Llamanos al <a href="tel:+34615351131">615 35 11 31</a></div>
+
+  <script>
+  const SB = "https://cgkpklimplpedgxbgzvu.supabase.co";
+  const KEY = "sb_publishable_yG1hrdoynoxBBYh9LX7QpA_we_bb_qC";
+  const caja = document.getElementById("caja");
+  const codigo = (new URLSearchParams(location.search).get("c") || "").trim().toUpperCase();
+  const ESTADO = { pendiente: "Sin confirmar", confirmada: "Confirmada", cancelada: "Cancelada", rechazada: "Rechazada" };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  const fechaLarga = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("es-ES", { weekday:"long", day:"numeric", month:"long", timeZone:"UTC" }).replace(",", "");
+
+  async function rpc(fn, body){
+    const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: KEY, Authorization: `Bearer ${KEY}` },
+      body: JSON.stringify(body),
+    });
+    const d = await r.json().catch(() => null);
+    if (!r.ok) throw new Error(d?.message || `Error ${r.status}`);
+    return d;
+  }
+
+  function aviso(titulo, texto){
+    caja.innerHTML = `<div class="eyebrow">Tu reserva</div><h1>${titulo}</h1><p>${texto}</p>
+      <a class="btn" href="/reservas/">Hacer una reserva</a>`;
+  }
+
+  function mostrar(r, recien){
+    const datos = `<div class="datos">
+        <div class="fila"><span>Día</span><b>${esc(fechaLarga(r.fecha))}</b></div>
+        <div class="fila"><span>Hora</span><b>${esc(r.hora)}</b></div>
+        <div class="fila"><span>Personas</span><b>${esc(r.personas)}</b></div>
+        <div class="fila"><span>Estado</span><b><span class="estado e-${esc(r.estado)}">${esc(ESTADO[r.estado] || r.estado)}</span></b></div>
+      </div>`;
+    let pie;
+    if (recien) {
+      pie = `<p>Listo, avisamos al local. ¡Gracias por avisar! Cuando quieras, te esperamos. 🍔</p>
+        <a class="btn btn--claro" href="/reservas/">Hacer otra reserva</a>`;
+    } else if (r.puede_cancelar) {
+      pie = `<p>Si al final no podés venir, cancelala acá así le damos la mesa a otra persona.</p>
+        <button class="btn btn--rojo" id="cancelar">Cancelar reserva</button>
+        <div class="duda" id="duda">
+          <p><b>¿Seguro que querés cancelarla?</b> No se puede deshacer desde acá.</p>
+          <button class="btn btn--rojo" id="si">Sí, cancelar</button>
+          <button class="btn" id="no">No, mantenerla</button>
+        </div>
+        <p class="msg" id="msg" role="status"></p>`;
+    } else if (r.estado === "cancelada" || r.estado === "rechazada") {
+      pie = `<p>Esta reserva ya no está activa.</p><a class="btn" href="/reservas/">Hacer una reserva</a>`;
+    } else {
+      pie = `<p>Esta reserva ya pasó.</p><a class="btn" href="/reservas/">Hacer una reserva</a>`;
+    }
+    const titulo = recien ? "Reserva cancelada" : `¡Hola ${esc(r.nombre)}!`;
+    caja.innerHTML = `<div class="eyebrow">Tu reserva</div><h1>${titulo}</h1>${datos}${pie}`;
+
+    const btn = document.getElementById("cancelar");
+    if (!btn) return;
+    const duda = document.getElementById("duda"), msg = document.getElementById("msg");
+    btn.onclick = () => { btn.style.display = "none"; duda.classList.add("on"); };
+    document.getElementById("no").onclick = () => { duda.classList.remove("on"); btn.style.display = ""; };
+    document.getElementById("si").onclick = async e => {
+      e.target.disabled = true; e.target.textContent = "Cancelando…"; msg.textContent = "";
+      try {
+        const n = await rpc("web_cancelar_reserva", { p_codigo: codigo });
+        mostrar(n, n.estado === "cancelada");
+      } catch {
+        e.target.disabled = false; e.target.textContent = "Sí, cancelar";
+        msg.textContent = "No pudimos cancelarla. Probá de nuevo o llamanos al 615 35 11 31.";
+      }
+    };
+  }
+
+  (async () => {
+    if (!/^[A-Z0-9]{10}$/.test(codigo)) return aviso("Link incompleto", "Abrí el link tal cual te llegó por WhatsApp. Si no funciona, llamanos al <a href=\"tel:+34615351131\">615 35 11 31</a>.");
+    try {
+      mostrar(await rpc("web_reserva_ver", { p_codigo: codigo }), false);
+    } catch (e) {
+      if (/no existe|inválido/.test(e.message)) aviso("No encontramos esa reserva", "Revisá que el link esté completo. Si no funciona, llamanos al <a href=\"tel:+34615351131\">615 35 11 31</a>.");
+      else aviso("No pudimos cargar tu reserva", "Probá de nuevo en un rato o llamanos al <a href=\"tel:+34615351131\">615 35 11 31</a>.");
+    }
+  })();
+  </script>
+</body>
+</html>
