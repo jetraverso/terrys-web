@@ -772,9 +772,13 @@ function setupEnvio(form, fn, alOk){
       msg.textContent =
         m.includes("demasiadas") ? `Ya recibimos varias solicitudes desde ese teléfono. Llamanos al ${CONFIG.telefono}.` :
         m.includes("teléfono") ? "Revisá el teléfono." :
+        m.includes("turno cerrado") ? "En ese turno estamos cerrados. Elegí otro día u otra hora." :
+        m.includes("turno completo") ? "Ese turno ya está completo. Elegí otro día u otra hora." :
+        m.includes("sin lugar") ? `En ese turno quedan ${(m.match(/\d+/) || ["pocos"])[0]} lugares. Elegí menos personas u otro turno.` :
         m.includes("horario") ? "Ese horario ya no está disponible, elegí otro." :
         m.includes("fecha") ? "Elegí una fecha dentro de los próximos 3 meses." :
         `No pudimos enviarlo. Probá de nuevo o llamanos al ${CONFIG.telefono}.`;
+      form.dispatchEvent(new Event("envio-error"));
     } finally {
       btn.disabled = false; btn.textContent = txt;
     }
@@ -826,30 +830,139 @@ function setupReservas(){
   const form = $("#resForm");
   if (!form) return;
   const fecha = form.elements.fecha, hora = form.elements.hora, pers = form.elements.personas;
+  const btnDia = $("#resFechaBtn"), cal = $("#resCal"), aviso = $("#resAviso");
 
   setupTelefono(form);
   pers.innerHTML = Array.from({ length: CONFIG.maxPersonas }, (_, i) =>
     `<option value="${i + 1}"${i === 1 ? " selected" : ""}>${i + 1} ${i ? "personas" : "persona"}</option>`).join("");
 
-  const preparar = () => {
-    const { dia } = ahoraBcn();
-    fecha.min = dia; fecha.max = sumarDias(dia, CONFIG.diasAdelante);
-    if (!fecha.value) fecha.value = dia;
-    llenarHoras();
-  };
-  function llenarHoras(){
-    const { dia, min } = ahoraBcn();
-    const antes = hora.value;
-    const libres = [];
+  /* Días marcados desde el admin (cerrado, completo o con cupo). Si no se pueden
+     leer, el formulario funciona igual: el control final lo hace web_reservar(). */
+  let marcas = new Map();
+  let mesVisto = "", elegido = false;
+  const ABIERTO = { e: "abierto", libres: null };
+  const TURNOS = [["m", "Mediodía"], ["n", "Noche"]];
+  const turnoDe = hhmm => (hhmm >= "17:00" ? "n" : "m");
+  const estadoTurno = (iso, t) => marcas.get(iso)?.[t] || ABIERTO;
+
+  function horasDe(iso, t){
+    const { dia, min } = ahoraBcn(), l = [];
     for (const [a, b] of CONFIG.turnos)
       for (let m = aMin(a); m <= aMin(b); m += 15)
-        if (fecha.value !== dia || m > min + 30) libres.push(aHHMM(m));
-    hora.innerHTML = !fecha.value ? `<option value="">Elegí el día</option>`
-      : libres.length ? `<option value="">Elegí la hora</option>` + libres.map(h => `<option${h === antes ? " selected" : ""}>${h}</option>`).join("")
-      : `<option value="">Hoy ya no quedan horarios</option>`;
+        if (turnoDe(aHHMM(m)) === t && (iso !== dia || m > min + 30)) l.push(aHHMM(m));
+    return l;
   }
-  fecha.addEventListener("change", llenarHoras);
+  // "" = se puede reservar; si no, por qué no.
+  function motivoNo(iso){
+    const turnos = TURNOS.map(([t]) => ({ e: estadoTurno(iso, t).e, quedan: horasDe(iso, t).length }));
+    if (turnos.some(t => t.e === "abierto" && t.quedan)) return "";
+    if (turnos.every(t => t.e === "cerrado")) return "cerrado";
+    if (turnos.some(t => t.e === "lleno")) return "completo";
+    return turnos.some(t => t.e === "cerrado" && t.quedan) ? "cerrado" : "pasado";
+  }
+  const limites = () => { const { dia } = ahoraBcn(); return [dia, sumarDias(dia, CONFIG.diasAdelante)]; };
+  function primerLibre(){
+    const [a, b] = limites();
+    for (let d = a; d <= b; d = sumarDias(d, 1)) if (!motivoNo(d)) return d;
+    return "";
+  }
+
+  function ponerDia(iso){
+    fecha.value = iso;
+    btnDia.textContent = iso
+      ? new Date(iso + "T12:00:00Z").toLocaleDateString("es-ES", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(",", "")
+      : "Sin días libres";
+    llenarHoras();
+  }
+  function llenarHoras(){
+    const iso = fecha.value, antes = hora.value;
+    if (!iso){ hora.innerHTML = `<option value="">Elegí el día</option>`; ajustarPersonas(); return; }
+    let h = `<option value="">Elegí la hora</option>`;
+    for (const [t, nombre] of TURNOS){
+      const { e } = estadoTurno(iso, t), l = horasDe(iso, t);
+      if (!l.length) continue;
+      h += e === "abierto"
+        ? `<optgroup label="${nombre}">${l.map(x => `<option${x === antes ? " selected" : ""}>${x}</option>`).join("")}</optgroup>`
+        : `<optgroup label="${nombre}: ${e === "lleno" ? "completo" : "cerrado"}" disabled></optgroup>`;
+    }
+    hora.innerHTML = h;
+    ajustarPersonas();
+  }
+  // Con cupo, no deja elegir más personas que los lugares que quedan en ese turno.
+  function ajustarPersonas(){
+    const iso = fecha.value, partes = [];
+    const libres = iso && hora.value ? estadoTurno(iso, turnoDe(hora.value)).libres : null;
+    [...pers.options].forEach(o => { o.disabled = libres != null && +o.value > libres; });
+    if (libres != null && +pers.value > libres) pers.value = String(libres);
+    if (iso) for (const [t, nombre] of TURNOS){
+      const { e } = estadoTurno(iso, t);
+      if (e !== "abierto" && horasDe(iso, t).length) partes.push(`${nombre} ${e === "lleno" ? "completo" : "cerrado"}`);
+    }
+    if (libres != null && libres < CONFIG.maxPersonas) partes.push(libres === 1 ? "Queda 1 lugar en ese turno" : `Quedan ${libres} lugares en ese turno`);
+    aviso.textContent = partes.length ? partes.join(" · ") + "." : "";
+    aviso.hidden = !partes.length;
+  }
+
+  /* -- Calendario ---------------------------------------------------- */
+  function pintarCal(){
+    const [ini, fin] = limites();
+    const [y, m] = mesVisto.split("-").map(Number);
+    const dias = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const hueco = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;   // la semana empieza el lunes
+    const titulo = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("es-ES", { month: "long", year: "numeric", timeZone: "UTC" });
+    let c = "<i></i>".repeat(hueco); const notas = new Set();
+    for (let d = 1; d <= dias; d++){
+      const iso = `${mesVisto}-${String(d).padStart(2, "0")}`;
+      const no = iso < ini || iso > fin ? "pasado" : motivoNo(iso);
+      const cartel = no === "cerrado" || no === "completo" ? no : "";
+      if (cartel && marcas.get(iso)?.motivo) notas.add(`Día ${d}: ${marcas.get(iso).motivo}`);
+      c += `<button type="button" data-dia="${iso}" class="${cartel ? `es-${cartel}` : ""}${iso === fecha.value ? " isOn" : ""}"${no ? " disabled" : ""}`
+        + ` aria-label="${fechaLarga(iso)}${cartel ? `, ${cartel}` : ""}"${iso === fecha.value ? ' aria-current="date"' : ""}>${d}${cartel ? `<small>${cartel}</small>` : ""}</button>`;
+    }
+    cal.innerHTML = `<div class="resCal-h"><button type="button" data-mes="-1" aria-label="Mes anterior"${mesVisto <= ini.slice(0, 7) ? " disabled" : ""}>‹</button>
+        <b>${titulo}</b><button type="button" data-mes="1" aria-label="Mes siguiente"${mesVisto >= fin.slice(0, 7) ? " disabled" : ""}>›</button></div>
+      <div class="resCal-s" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="resCal-g">${c}</div><p class="resCal-n"></p>`;
+    const n = $(".resCal-n", cal);
+    n.textContent = [...notas].join(" · "); n.hidden = !notas.size;
+  }
+  function abrirCal(si){
+    cal.hidden = !si; btnDia.setAttribute("aria-expanded", String(si));
+    if (!si) return;
+    mesVisto = (fecha.value || ahoraBcn().dia).slice(0, 7);
+    pintarCal();
+    leerMarcas();                                  // por si cambió algo desde que se abrió la página
+  }
+  btnDia.addEventListener("click", () => abrirCal(cal.hidden));
+  cal.addEventListener("click", e => {
+    const mes = e.target.closest("[data-mes]"), dia = e.target.closest("[data-dia]");
+    if (mes){
+      const [y, m] = mesVisto.split("-").map(Number);
+      mesVisto = new Date(Date.UTC(y, m - 1 + +mes.dataset.mes, 1)).toISOString().slice(0, 7);
+      pintarCal();
+      const mismo = $(`[data-mes="${mes.dataset.mes}"]`, cal);
+      (mismo.disabled ? $("[data-mes]:not(:disabled)", cal) : mismo)?.focus({ preventScroll: true });
+    } else if (dia){ elegido = true; ponerDia(dia.dataset.dia); abrirCal(false); btnDia.focus({ preventScroll: true }); }
+  });
+  document.addEventListener("pointerdown", e => { if (!cal.hidden && !e.target.closest(".resDia")) abrirCal(false); });
+  form.addEventListener("keydown", e => { if (e.key === "Escape" && !cal.hidden){ abrirCal(false); btnDia.focus({ preventScroll: true }); } });
+
+  async function leerMarcas(){
+    try {
+      const l = await rpc("web_reservas_dias", {});
+      marcas = new Map((l || []).map(x => [x.dia, x]));
+    } catch { return; }                            // sin conexión: todo abierto
+    if (!fecha.value || motivoNo(fecha.value)){
+      if (elegido && fecha.value) hora.value = "";
+      ponerDia(primerLibre());
+    } else llenarHoras();
+    if (!cal.hidden) pintarCal();
+  }
+
+  const preparar = () => { elegido = false; ponerDia(primerLibre()); leerMarcas(); };
+  hora.addEventListener("change", ajustarPersonas);
   form.addEventListener("reset-ok", preparar);
+  form.addEventListener("envio-error", leerMarcas);
   preparar();
 
   setupEnvio(form, "web_reservar", (d, exito) => {
