@@ -331,3 +331,4 @@ body.hojaAbierta{ overflow: hidden; }
 .okIc.isEspera{ background: transparent; border: 3px solid var(--line); border-top-color: var(--fg); color: transparent; animation: girar 1s linear infinite; }
 .okIc.isMal{ background: transparent; border: 2px solid rgba(245,100,100,.7); color: #ff9c9c; }
 @keyframes girar{ to { transform: rotate(360deg); } }
+.dia:disabled{ opacity: .45; cursor: default; }

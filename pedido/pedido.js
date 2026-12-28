@@ -179,11 +179,27 @@ function nombreDia(iso, hoy){
 function fechaCorta(iso){
   return new Date(iso + "T12:00:00Z").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).replace(",", "");
 }
+// Turnos cerrados desde el admin (Reservas → Calendario). «Completo» es solo para las mesas:
+// no frena los pedidos. Si no se puede leer, el control final lo hace web_pedir().
+let CERRADOS = new Map();   // día → { Mediodía: bool, Noche: bool, motivo }
+async function leerCerrados(){
+  try {
+    const l = await rpc("web_reservas_dias", {});
+    CERRADOS = new Map((l || []).map(x => [x.dia, { Mediodía: x.m?.e === "cerrado", Noche: x.n?.e === "cerrado", motivo: x.motivo || "" }]));
+  } catch { return; }
+  if (pasoActual === 2) pintarHoras();
+  else if (estado.hora && !Object.values(horasDe(estado.dia)).flat().includes(estado.hora)){
+    estado.hora = null; guardar();
+    if (pasoActual === 3 || pasoActual === 4) irA(2);
+  }
+}
+const cerradoTodo = dia => !!(CERRADOS.get(dia)?.Mediodía && CERRADOS.get(dia)?.Noche);
 function horasDe(dia){
   const { dia: hoy, min } = ahoraBcn();
   const out = {};
   for (const [turno, [a, b]] of Object.entries(CONFIG.turnos)){
     out[turno] = [];
+    if (!MESA && CERRADOS.get(dia)?.[turno]) continue;
     for (let m = aMin(a) + CONFIG.paso; m <= aMin(b); m += CONFIG.paso)
       if (dia !== hoy || m >= min + CONFIG.margen) out[turno].push(aHHMM(m));
   }
@@ -206,7 +222,7 @@ function irA(n){
     li.classList.toggle("isOn", k === n);
     li.classList.toggle("isDone", k < n);
   });
-  if (n === 2) pintarHoras();
+  if (n === 2){ pintarHoras(); leerCerrados(); }
   if ((n === 3 || n === 4) && cartaLista) sacarNoDisponibles();
   if (n === 3) pintarCatalogo();
   if (n === 4) pintarResumen();
@@ -225,10 +241,10 @@ document.addEventListener("click", e => {
 function pintarHoras(){
   const { dia: hoy } = ahoraBcn();
   const dias = Array.from({ length: CONFIG.diasAdelante + 1 }, (_, i) => sumarDias(hoy, i));
-  if (!dias.includes(estado.dia)) { estado.dia = dias.find(d => Object.values(horasDe(d)).flat().length) || dias[0]; estado.hora = null; }
+  if (!dias.includes(estado.dia) || cerradoTodo(estado.dia) && dias.some(d => !cerradoTodo(d))) { estado.dia = dias.find(d => Object.values(horasDe(d)).flat().length) || dias[0]; estado.hora = null; }
   $("#dias").innerHTML = dias.map(d =>
-    `<button type="button" role="tab" class="dia${d === estado.dia ? " isOn" : ""}" data-dia="${d}" aria-selected="${d === estado.dia}">
-       <b>${nombreDia(d, hoy)}</b><small>${new Date(d + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "UTC" })}</small></button>`).join("");
+    `<button type="button" role="tab" class="dia${d === estado.dia ? " isOn" : ""}" data-dia="${d}" aria-selected="${d === estado.dia}"${cerradoTodo(d) ? " disabled" : ""}>
+       <b>${nombreDia(d, hoy)}</b><small>${new Date(d + "T12:00:00Z").toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "UTC" })}${cerradoTodo(d) ? " · cerrado" : ""}</small></button>`).join("");
   const h = horasDe(estado.dia);
   if (estado.hora && !Object.values(h).flat().includes(estado.hora)) estado.hora = null;
   [["Mediodía", "#turnoMed"], ["Noche", "#turnoNoc"]].forEach(([t, sel]) => {
@@ -237,7 +253,12 @@ function pintarHoras(){
     $(".horas", box).innerHTML = h[t].map(x =>
       `<button type="button" class="hora${x === estado.hora ? " isOn" : ""}" data-hora="${x}">${x}</button>`).join("");
   });
-  $("#sinHoras").hidden = Object.values(h).flat().length > 0;
+  const sin = $("#sinHoras"), c = CERRADOS.get(estado.dia), otro = dias.find(d => d !== estado.dia && Object.values(horasDe(d)).flat().length);
+  sin.hidden = Object.values(h).flat().length > 0;
+  sin.textContent = (c && (c.Mediodía || c.Noche)
+      ? `${nombreDia(estado.dia, hoy)} ${cerradoTodo(estado.dia) ? "estamos cerrados" : "ya no quedan horarios"}${c.motivo ? ` (${c.motivo})` : ""}.`
+      : `${nombreDia(estado.dia, hoy)} ya no quedan horarios.`)
+    + (otro ? ` Elegí ${nombreDia(otro, hoy).toLowerCase()}.` : " Volvé a intentarlo otro día.");
   $("#aProductos").disabled = !estado.hora;
   guardar();
 }
@@ -619,6 +640,7 @@ form.addEventListener("submit", async e => {
       m.includes("demasiados") ? `Ya recibimos varios pedidos desde ese teléfono. Llamanos al ${CONFIG.telefono}.` :
       m.includes("teléfono") ? "Revisá el teléfono." :
       m.includes("email") ? "Revisá el email." :
+      m.includes("horario cerrado") ? "Estamos cerrados en ese horario. Elegí otro." :
       m.includes("horario") || m.includes("día") ? "Esa hora ya no está disponible. Elegí otra." :
       m.includes("menú") ? "Los menús son solo de lunes a viernes al mediodía. Sacalo del pedido o cambiá la hora." :
       m.includes("producto") ? "Hay un producto que no reconocemos. Recargá la página y probá de nuevo." :
@@ -758,6 +780,7 @@ async function comprobarPago(token, q){
     const valido = estado.dia && estado.hora && estado.dia >= hoy && Object.values(horasDe(estado.dia)).flat().includes(estado.hora);
     if (!valido){ estado.hora = null; }
     if (!token) irA(valido && Object.keys(estado.items).length ? 3 : 1);
+    leerCerrados();
     cargarCarta();
   }
   if (token) comprobarPago(token, q);
