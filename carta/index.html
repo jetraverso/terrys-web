@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <meta http-equiv="refresh" content="0; url=/#carta" />
-  <script>location.replace("/" + location.search + "#carta");</script>
+  <script>var q = new URLSearchParams(location.search); try { q.set("o", new URL(document.referrer).hostname); } catch (e) {} location.replace("/" + (String(q) ? "?" + q : "") + "#carta");</script>
   <style>body{margin:0;background:#0a0a0a;color:#f5f5f5;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:inherit}</style>
 </head>
 <body>

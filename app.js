@@ -750,6 +750,7 @@ function datosForm(form){
   return o;
 }
 
+const visita = k => dispatchEvent(new CustomEvent("terrys-visita", { detail: k }));   // para visitas.js
 // Envío común de reservas y consultas.
 function setupEnvio(form, fn, alOk){
   const card = form.parentElement;
@@ -765,6 +766,7 @@ function setupEnvio(form, fn, alOk){
     try {
       await rpc(fn, { p: datos });
       alOk?.(datos, exito);
+      visita(fn === "web_reservar" ? "reserva" : "consulta");
       form.hidden = true; exito.hidden = false;
       exito.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err){

@@ -210,11 +210,12 @@ function horasDe(dia){
 /* PASOS                                                                */
 /* ------------------------------------------------------------------ */
 let pasoActual = 1;
+const visita = k => dispatchEvent(new CustomEvent("terrys-visita", { detail: k }));   // para visitas.js
 function ahoraMesa(){ const { dia, min } = ahoraBcn(); estado.dia = dia; estado.hora = aHHMM(min); }
 function irA(n){
   if (MESA){ ahoraMesa(); if (n < 3) n = 3; }
   if ((n === 3 || n === 4) && !estado.hora) n = 2;   // sin hora no se puede seguir
-  pasoActual = n;
+  pasoActual = n; visita("paso:" + n);
   $$(".step").forEach(s => (s.hidden = +s.dataset.step !== n));
   $("#steps").hidden = n === 5;
   $$("#steps li").forEach(li => {
@@ -697,6 +698,7 @@ const cuando = dia => {
   return dia === hoy ? "hoy" : dia === sumarDias(hoy, 1) ? "mañana" : fechaCorta(dia);
 };
 function pantallaOk(tipo, titulo, html){
+  if (tipo === "ok") visita("enviado");
   const ic = $("#okIc");
   ic.className = "okIc" + (tipo === "espera" ? " isEspera" : tipo === "mal" ? " isMal" : "");
   ic.textContent = tipo === "mal" ? "!" : tipo === "espera" ? "" : "✓";
@@ -707,6 +709,7 @@ function pantallaOk(tipo, titulo, html){
 }
 // Guarda el pedido para pagar y manda al cliente a la página de Redsys (formulario firmado).
 async function irAPagar(datos){
+  visita("a-pagar");
   const r = await rpc("web_pagar", { p: { ...datos, prueba: PRUEBA } });
   yendoAlPago = true;
   const f = document.createElement("form");
