@@ -64,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Roboto+Slab:wght@900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="styles.css?v=38" />
 </head>
 <body>
 
@@ -77,11 +77,11 @@
     </a>
 
     <nav class="topnav" aria-label="Navegación">
-      <a href="#historia" class="navlink">Historia</a>
       <a href="#productos" class="navlink">Productos</a>
       <a href="#carta" class="navlink">Carta</a>
       <a href="#pedir" class="navlink">Delivery &amp; Take away</a>
       <a href="#eventos" class="navlink">Eventos</a>
+      <a href="#historia" class="navlink">Historia</a>
       <a href="#contacto" class="navlink">Contacto</a>
       <a href="#reservas" class="navlink navlink--cta">Reservar</a>
     </nav>
@@ -93,11 +93,11 @@
 
   <!-- MOBILE MENU -->
   <div id="mobileMenu" class="mobileMenu" hidden>
-    <a href="#historia" class="mLink">Historia</a>
     <a href="#productos" class="mLink">Productos</a>
     <a href="#carta" class="mLink">Carta</a>
     <a href="#pedir" class="mLink">Delivery &amp; Take away</a>
     <a href="#eventos" class="mLink">Eventos</a>
+    <a href="#historia" class="mLink">Historia</a>
     <a href="#trabaja" class="mLink">Trabajá con nosotros</a>
     <a href="#contacto" class="mLink">Contacto</a>
     <a href="#reservas" class="mLink">Reservar mesa</a>
@@ -107,98 +107,28 @@
 
     <!-- HOME -->
     <section id="home" class="section hero" data-route="home">
-      <div class="hero-media" role="img" aria-label="Foto del local"></div>
-      <div class="hero-overlay"></div>
+      <div class="heroFoto" id="heroFoto" aria-hidden="true">
+        <img src="assets/img/burgers/portada/torch.jpg" alt="" width="1200" height="800" fetchpriority="high" />
+      </div>
 
       <div class="hero-content">
         <h1 class="hero-title" aria-label="Terry's Burgers">
           <span class="hero-title-top">TERRY'S</span>
           <span class="hero-title-bottom">BURGERS</span>
         </h1>
+        <p class="heroLead">Smash burgers argentinas en Les Corts, Barcelona</p>
 
-        <div class="hero-kicker">MADE IN ARGENTINA. TASTE THE ORIGINAL.</div>
+        <!-- Puntuación de la ficha de Google: actualizar a mano si cambia -->
+        <a class="heroNota" href="https://maps.app.goo.gl/B2WL1Zkvo5JmaXwbA" target="_blank" rel="noopener">
+          <span class="heroNota-e" aria-hidden="true">★★★★★</span>
+          <span><b>4,9</b> en Google · más de 500 reseñas</span>
+        </a>
 
-        <div class="heroDock">
-          <div class="hero-hint">
-            <span class="dot"></span> Deslizá / scroll para explorar
-          </div>
-
-          <nav class="hero-bottomnav" aria-label="Secciones principales">
-            <a class="hero-navbtn" href="#historia">Historia</a>
-            <a class="hero-navbtn" href="#productos">Productos</a>
-            <a class="hero-navbtn" href="#carta">Carta</a>
-            <a class="hero-navbtn" href="#pedir">Delivery &amp; Take away</a>
-            <a class="hero-navbtn" href="#eventos">Eventos</a>
-            <a class="hero-navbtn" href="#contacto">Contacto</a>
-            <a class="hero-navbtn hero-navbtn--cta" href="#reservas">Reservar</a>
-          </nav>
+        <div class="heroBtns">
+          <a class="heroBtn heroBtn--solid" href="#pedir" id="heroPedido">Hacer pedido</a>
+          <a class="heroBtn" href="#reservas">Reservar mesa</a>
+          <a class="heroBtn heroBtn--link" href="#carta">Ver la carta</a>
         </div>
-      </div>
-    </section>
-
-    <!-- HISTORIA -->
-    <section id="historia" class="history-editorial">
-      <div class="hist-wrap">
-
-        <!-- Encabezado -->
-        <div class="hist-header">
-          <div class="hist-eyebrow-line">
-            <span class="hist-eyebrow-text">Historia</span>
-            <span class="hist-eyebrow-rule"></span>
-          </div>
-          <h2 class="hist-title">De una cocina<br>de casa a una<br>mesa en Barcelona.</h2>
-        </div>
-
-        <!-- Fila 1: Carrusel A (izquierda) + Texto 1 (derecha) -->
-        <div class="hist-row">
-          <div class="hist-media">
-            <div id="histCarouselA" class="histCarousel">
-              <div id="histTrackA" class="histTrack">
-                <div class="histSlide"><img src="assets/img/historia_1.jpg" alt="Terry's — los comienzos" /></div>
-                <div class="histSlide"><img src="assets/img/historia_2.jpg" alt="Terry's — creciendo" /></div>
-                <div class="histSlide"><img src="assets/img/historia_3.jpg" alt="Terry's — primer local" /></div>
-              </div>
-              <div id="histDotsA" class="histDots"></div>
-            </div>
-          </div>
-
-          <div class="hist-text">
-            <div class="hist-chapter">
-              <span class="hist-chapter-num">01</span>
-              <span class="hist-chapter-label">Argentina, 2022</span>
-            </div>
-            <p>Terry's Burgers nació en la cocina de casa, con una idea simple: preparar hamburguesas caseras de calidad para compartir con amigos y vecinos. Lo que empezó como un pequeño delivery de barrio fue creciendo paso a paso, hasta abrir nuestro primer local en Argentina en 2022.</p>
-            <p>Con el tiempo, la familia y los clientes se volvieron parte de esta historia, acompañándonos en cada nueva etapa.</p>
-          </div>
-        </div>
-
-        <!-- Fila 2: Texto 2 (izquierda) + Carrusel B (derecha) -->
-        <div class="hist-row hist-row--reverse">
-          <div class="hist-text">
-            <div class="hist-chapter">
-              <span class="hist-chapter-num">02</span>
-              <span class="hist-chapter-label">Barcelona, 2024</span>
-            </div>
-            <p>En 2024 dimos el gran salto: llegar a Barcelona y abrir en el corazón de Les Corts, para compartir la misma esencia en un nuevo país.</p>
-            <p>Terry's es mucho más que hamburguesas. Es autenticidad en cada bocado, donde cada detalle refleja pasión, esfuerzo y el espíritu familiar que nos trajo hasta acá. Servimos experiencias cercanas, honestas y con identidad propia. Porque cada burger cuenta nuestra historia, y cada cliente que se sienta a la mesa pasa a formar parte de ella.</p>
-          </div>
-
-          <div class="hist-media">
-            <div id="histCarouselB" class="histCarousel">
-              <div id="histTrackB" class="histTrack">
-                <div class="histSlide"><img src="assets/img/historia_4.jpg" alt="Terry's — llegada a Barcelona" /></div>
-                <div class="histSlide"><img src="assets/img/historia_5.jpg" alt="Terry's — hoy" /></div>
-              </div>
-              <div id="histDotsB" class="histDots"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cita cierre -->
-        <blockquote class="hist-quote">
-          "Más que hamburguesas: una historia hecha de familia, barrio y pasión."
-        </blockquote>
-
       </div>
     </section>
 
@@ -669,6 +599,72 @@
       </div>
     </section>
 
+    <!-- HISTORIA -->
+    <section id="historia" class="history-editorial">
+      <div class="hist-wrap">
+
+        <!-- Encabezado -->
+        <div class="hist-header">
+          <div class="hist-eyebrow-line">
+            <span class="hist-eyebrow-text">Historia</span>
+            <span class="hist-eyebrow-rule"></span>
+          </div>
+          <h2 class="hist-title">De una cocina<br>de casa a una<br>mesa en Barcelona.</h2>
+        </div>
+
+        <!-- Fila 1: Carrusel A (izquierda) + Texto 1 (derecha) -->
+        <div class="hist-row">
+          <div class="hist-media">
+            <div id="histCarouselA" class="histCarousel">
+              <div id="histTrackA" class="histTrack">
+                <div class="histSlide"><img src="assets/img/historia_1.jpg" alt="Terry's — los comienzos" /></div>
+                <div class="histSlide"><img src="assets/img/historia_2.jpg" alt="Terry's — creciendo" /></div>
+                <div class="histSlide"><img src="assets/img/historia_3.jpg" alt="Terry's — primer local" /></div>
+              </div>
+              <div id="histDotsA" class="histDots"></div>
+            </div>
+          </div>
+
+          <div class="hist-text">
+            <div class="hist-chapter">
+              <span class="hist-chapter-num">01</span>
+              <span class="hist-chapter-label">Argentina, 2022</span>
+            </div>
+            <p>Terry's Burgers nació en la cocina de casa, con una idea simple: preparar hamburguesas caseras de calidad para compartir con amigos y vecinos. Lo que empezó como un pequeño delivery de barrio fue creciendo paso a paso, hasta abrir nuestro primer local en Argentina en 2022.</p>
+            <p>Con el tiempo, la familia y los clientes se volvieron parte de esta historia, acompañándonos en cada nueva etapa.</p>
+          </div>
+        </div>
+
+        <!-- Fila 2: Texto 2 (izquierda) + Carrusel B (derecha) -->
+        <div class="hist-row hist-row--reverse">
+          <div class="hist-text">
+            <div class="hist-chapter">
+              <span class="hist-chapter-num">02</span>
+              <span class="hist-chapter-label">Barcelona, 2024</span>
+            </div>
+            <p>En 2024 dimos el gran salto: llegar a Barcelona y abrir en el corazón de Les Corts, para compartir la misma esencia en un nuevo país.</p>
+            <p>Terry's es mucho más que hamburguesas. Es autenticidad en cada bocado, donde cada detalle refleja pasión, esfuerzo y el espíritu familiar que nos trajo hasta acá. Servimos experiencias cercanas, honestas y con identidad propia. Porque cada burger cuenta nuestra historia, y cada cliente que se sienta a la mesa pasa a formar parte de ella.</p>
+          </div>
+
+          <div class="hist-media">
+            <div id="histCarouselB" class="histCarousel">
+              <div id="histTrackB" class="histTrack">
+                <div class="histSlide"><img src="assets/img/historia_4.jpg" alt="Terry's — llegada a Barcelona" /></div>
+                <div class="histSlide"><img src="assets/img/historia_5.jpg" alt="Terry's — hoy" /></div>
+              </div>
+              <div id="histDotsB" class="histDots"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cita cierre -->
+        <blockquote class="hist-quote">
+          "Más que hamburguesas: una historia hecha de familia, barrio y pasión."
+        </blockquote>
+
+      </div>
+    </section>
+
     <!-- TRABAJA CON NOSOTROS -->
     <section id="trabaja" class="section" data-route="trabaja">
       <div class="wrap">
@@ -897,11 +893,11 @@
 
         <footer class="footer">
           <nav class="footerNav" aria-label="Más enlaces">
-            <a href="#historia">Historia</a>
             <a href="#productos">Productos</a>
             <a href="#carta">Carta</a>
             <a href="#pedir">Delivery &amp; Take away</a>
             <a href="#eventos">Eventos</a>
+            <a href="#historia">Historia</a>
             <a href="#trabaja">Trabajá con nosotros</a>
             <a href="#contacto">Contacto</a>
             <a href="#reservas">Reservas</a>
@@ -931,6 +927,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="visitas.js?v=1"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>

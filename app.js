@@ -1024,17 +1024,17 @@ async function cargarAgenda(){
 /* ------------------------------------------------------------------ */
 /* BOTONES FIJOS: Hacer pedido + Reservar                               */
 /* ------------------------------------------------------------------ */
-// Aparecen cuando ya no se ve la barra del inicio y se esconden en Reservas
+// Aparecen cuando ya no se ven los botones del inicio y se esconden en Reservas
 // (ahí ya está el formulario) para no tapar nada.
 function setupFab(){
-  const fab = $("#fab"), hero = $(".hero-bottomnav"), res = $("#reservas");
+  const fab = $("#fab"), hero = $(".heroBtns"), res = $("#reservas");
   if (!fab || !hero || !res) return;
-  if (CONFIG.pedidoUrl) $("#fabPedido").href = CONFIG.pedidoUrl;
+  if (CONFIG.pedidoUrl) [$("#fabPedido"), $("#heroPedido")].forEach(b => { if (b) b.href = CONFIG.pedidoUrl; });
   let visto = null;
   const revisar = () => {
     const alto = window.innerHeight;
-    // apenas se empieza a bajar, cuando la barra del inicio ya no queda pegada a los botones
-    const pasoHero = desplazable().scrollTop > 40 && hero.getBoundingClientRect().bottom < alto - 90;
+    // cuando los botones del inicio ya se fueron por arriba (si no, quedarían repetidos)
+    const pasoHero = hero.getBoundingClientRect().bottom < 74;
     const enReservas = res.getBoundingClientRect().top < alto * .65;        // Reservas ocupa la pantalla
     const ver = pasoHero && !enReservas;
     if (ver === visto) return;
@@ -1046,6 +1046,56 @@ function setupFab(){
   window.addEventListener("scroll", revisar, { passive: true });
   window.addEventListener("resize", revisar);
   revisar();
+}
+
+/* ------------------------------------------------------------------ */
+/* PORTADA: las hamburguesas se turnan y la foto se apaga al bajar      */
+/* ------------------------------------------------------------------ */
+const PORTADA_FOTOS = ["buba", "zulma", "rumpy", "russel", "terry"];   // la primera (torch) está en index.html
+const PORTADA_CADA = 4500;                                             // milisegundos que se ve cada una
+
+function setupPortada(){
+  const caja = $("#heroFoto");
+  if (!caja) return;
+
+  // Al bajar, la foto queda quieta y se va fundiendo a negro
+  let opacidad = 1, pedido = false;
+  const apagar = () => {
+    pedido = false;
+    const tramo = window.matchMedia("(max-width: 920px)").matches ? caja.offsetHeight : window.innerHeight * .8;
+    opacidad = Math.max(0, Math.min(1, 1 - desplazable().scrollTop / tramo));
+    caja.style.opacity = opacidad;
+    caja.style.visibility = opacidad ? "" : "hidden";
+  };
+  const alMover = () => { if (!pedido){ pedido = true; requestAnimationFrame(apagar); } };
+  document.body.addEventListener("scroll", alMover, { passive: true });
+  window.addEventListener("scroll", alMover, { passive: true });
+  window.addEventListener("resize", alMover);
+  apagar();
+
+  if (REDUCED_MOTION) return;
+  // Las demás fotos se cargan recién cuando la página ya está lista
+  const arrancar = () => {
+    const fotos = [$("img", caja), ...PORTADA_FOTOS.map(n => {
+      const img = new Image(1200, 800);
+      img.alt = "";
+      img.src = `assets/img/burgers/portada/${n}.jpg`;   // alineadas con fotos/alinear_portada.py
+      caja.append(img);
+      return img;
+    })];
+    let actual = 0;
+    setInterval(async () => {
+      if (document.hidden || opacidad < .3) return;      // nadie la está viendo
+      const sig = (actual + 1) % fotos.length, antes = fotos[actual], nueva = fotos[sig];
+      try { await nueva.decode(); } catch { return; }    // lista para dibujarse: el fundido no arranca a los tirones
+      actual = sig;
+      // la nueva aparece encima; la anterior se va, también con fundido, recién cuando quedó tapada
+      fotos.forEach(f => { f.style.zIndex = f === nueva ? 2 : f === antes ? 1 : 0; });
+      nueva.addEventListener("transitionend", () => { antes.style.opacity = "0"; }, { once: true });
+      nueva.style.opacity = "1";
+    }, PORTADA_CADA);
+  };
+  if (document.readyState === "complete") arrancar(); else window.addEventListener("load", arrancar);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1063,6 +1113,7 @@ function init(){
   setupScrollSuave();
   setupAparecer();
   setupFab();
+  setupPortada();
 }
 
 document.addEventListener("DOMContentLoaded", init);
