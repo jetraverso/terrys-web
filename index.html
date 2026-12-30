@@ -64,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Roboto+Slab:wght@900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
 <body>
 
@@ -583,7 +583,7 @@
               <div class="hp" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
               <label class="check">
                 <input type="checkbox" name="acepto" required />
-                <span>Acepto que Terry's use estos datos solo para responder mi consulta.</span>
+                <span>Acepto que Terry's use estos datos solo para responder mi consulta. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</span>
               </label>
               <button type="submit" class="pill pill--solid joinSubmit">Enviar consulta →</button>
               <p class="formMsg" role="status" aria-live="polite"></p>
@@ -725,7 +725,7 @@
                   <textarea class="formInput formTextarea" id="joinMensaje" name="mensaje" placeholder="Contanos un poco sobre vos, tu experiencia y por qué querés ser parte..." rows="3"></textarea>
                 </div>
 
-                <p class="note">Al tocar el botón se abre tu correo con los datos cargados: adjuntá tu CV y envialo.</p>
+                <p class="note">Al tocar el botón se abre tu correo con los datos cargados: adjuntá tu CV y envialo. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</p>
 
                 <button type="submit" class="pill pill--solid joinSubmit">Preparar mail con mi candidatura →</button>
               </form>
@@ -791,14 +791,13 @@
           </div>
 
           <div class="mapBox">
-            <iframe
-              class="mapIframe"
-              src="https://maps.google.com/maps?q=41.3899569,2.1390489&hl=es&z=17&output=embed"
-              title="Terry's Burgers en Google Maps"
-              allowfullscreen
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+            <!-- El mapa de Google se carga recién al tocarlo (app.js): hasta ahí Google no recibe nada -->
+            <button type="button" class="mapVer" id="mapVer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <b>Ver el mapa</b>
+              <span>Carrer del Taquígraf Garriga 143, Les Corts</span>
+              <small>Se carga desde Google Maps</small>
+            </button>
           </div>
         </div>
       </div>
@@ -867,14 +866,14 @@
 
               <div class="formGroup">
                 <label class="formLabel" for="resComentario">Comentario <span class="optional">(opcional)</span></label>
-                <textarea class="formInput formTextarea" id="resComentario" name="comentario" maxlength="500" rows="2" placeholder="Cumpleaños, alergias, silla para bebé, terraza…"></textarea>
+                <textarea class="formInput formTextarea" id="resComentario" name="comentario" maxlength="500" rows="2" placeholder="Cumpleaños, silla para bebé, terraza…"></textarea>
               </div>
 
               <div class="hp" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
 
               <label class="check">
                 <input type="checkbox" name="acepto" required />
-                <span>Acepto que Terry's use estos datos solo para gestionar mi reserva.</span>
+                <span>Acepto que Terry's use estos datos solo para gestionar mi reserva. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</span>
               </label>
 
               <button type="submit" class="pill pill--solid joinSubmit">Pedir reserva →</button>
@@ -902,6 +901,8 @@
             <a href="#contacto">Contacto</a>
             <a href="#reservas">Reservas</a>
             <a href="https://www.instagram.com/terrysburgers.bcn/" target="_blank" rel="noopener">Instagram</a>
+            <a href="/privacidad/">Privacidad</a>
+            <a href="/aviso-legal/">Aviso legal</a>
           </nav>
           <div class="muted">© <span id="year"></span> Terry's Burgers · Made in Argentina · Barcelona<br><small>Contamos las visitas de forma anónima, sin cookies.</small></div>
         </footer>
@@ -927,6 +928,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="visitas.js?v=1"></script>
-  <script src="app.js?v=24"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>

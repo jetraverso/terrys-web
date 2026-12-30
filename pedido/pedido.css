@@ -332,3 +332,7 @@ body.hojaAbierta{ overflow: hidden; }
 .okIc.isMal{ background: transparent; border: 2px solid rgba(245,100,100,.7); color: #ff9c9c; }
 @keyframes girar{ to { transform: rotate(360deg); } }
 .dia:disabled{ opacity: .45; cursor: default; }
+
+/* Privacidad */
+.check a, .privNota a{ color: inherit; text-underline-offset: 3px; }
+.privNota{ margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
