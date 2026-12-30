@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="../idioma.js?v=2"></script>
   <style>
     @font-face{ font-family:"Bernard MT Condensed"; src:url("/assets/fonts/BernardMTCondensed.ttf") format("truetype"); font-display:swap; }
     :root{ --bg:#0a0a0a; --fg:#f5f5f5; --muted:rgba(245,245,245,.72); --muted2:rgba(245,245,245,.52); --line:rgba(245,245,245,.14); --rojo:#ff6b5e; --verde:#3ecf74; --naranja:#f0a63a; }
@@ -23,7 +24,11 @@
     html,body{ margin:0; min-height:100%; }
     body{ background:var(--bg); color:var(--fg); font-family:Montserrat,system-ui,sans-serif; display:flex; flex-direction:column; align-items:center; padding:32px 16px 48px; min-height:100svh; }
     a{ color:inherit; }
-    .marca{ font-family:"Bernard MT Condensed",Impact,sans-serif; font-size:34px; letter-spacing:.5px; text-decoration:none; margin:8px 0 28px; line-height:1; }
+    .marca{ font-family:"Bernard MT Condensed",Impact,sans-serif; font-size:34px; letter-spacing:.5px; text-decoration:none; margin:8px 0 14px; line-height:1; }
+    .idiomas{ display:flex; margin:0 0 14px; }
+    .idiomas button{ min-width:44px; height:44px; padding:0 8px; border:0; background:none; cursor:pointer; font:600 12px Montserrat,system-ui,sans-serif; letter-spacing:.06em; color:var(--muted2); }
+    .idiomas button:hover{ color:var(--fg); }
+    .idiomas button[aria-pressed="true"]{ color:var(--fg); text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px; }
     .card{ width:100%; max-width:440px; border:1px solid var(--line); border-radius:22px; background:rgba(245,245,245,.04); padding:26px 22px 24px; }
     .eyebrow{ font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted2); font-weight:600; }
     h1{ font-size:24px; font-weight:800; margin:10px 0 18px; line-height:1.2; }
@@ -49,6 +54,11 @@
 </head>
 <body>
   <a class="marca" href="/">TERRY'S BURGERS</a>
+  <div class="idiomas" role="group" aria-label="Idioma">
+      <button type="button" data-idioma="es" lang="es" translate="no" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" lang="en" translate="no" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-idioma="ca" lang="ca" translate="no" aria-label="Català" aria-pressed="false">CAT</button>
+    </div>
   <main class="card" id="caja" aria-live="polite">
     <div class="eyebrow">Tu reserva</div>
     <h1>Cargando…</h1>
