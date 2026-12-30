@@ -132,6 +132,22 @@ const data = {
 /* ------------------------------------------------------------------ */
 /* IMAGEN con fallback                                                  */
 /* ------------------------------------------------------------------ */
+/* Fotos que se cargan cuando la persona se acerca (no todas al abrir la página).
+   El scroll está en <body>, por eso se lo pasa como raíz: si no, el margen no cuenta. */
+function cuandoSeAcerque(el, fn, margen = 600){
+  if (!("IntersectionObserver" in window)) return fn();
+  const io = new IntersectionObserver(vistas => {
+    if (vistas.some(v => v.isIntersecting)){ io.disconnect(); fn(); }
+  }, { root: desplazable() === document.body ? document.body : null, rootMargin: `${margen}px 0px` });
+  io.observe(el);
+}
+function setupFotosCerca(){
+  $$("main section").forEach(s => {
+    const fotos = $$("img[loading='lazy']", s);
+    if (fotos.length) cuandoSeAcerque(s, () => fotos.forEach(f => { f.loading = "eager"; }), 900);
+  });
+}
+
 function safeImg(imgEl, fallbackText){
   imgEl.onerror = () => {
     imgEl.style.display = "none";
@@ -233,7 +249,7 @@ function setupProductos(){
   const fotos = data.burgers.map((b, i) => {
     const f = i === 0 ? fotoBase : document.createElement("img");
     f.classList.add("prod-photo");
-    f.src = b.img;
+    cuandoSeAcerque(stage, () => { f.src = b.img; });
     f.alt = `Hamburguesa ${b.name}`;
     f.decoding = "async";
     if (i > 0){ f.setAttribute("aria-hidden", "true"); fotoBase.after(f); }
@@ -244,7 +260,7 @@ function setupProductos(){
   const charFotos = data.burgers.map((b, i) => {
     const f = i === 0 ? charBase : document.createElement("img");
     f.classList.add("prod-photo");
-    f.src = b.character.img;
+    cuandoSeAcerque(stage, () => { f.src = b.character.img; }, 0);   // recién con Productos a la vista
     f.alt = `Personaje ${b.character.name}`;
     f.decoding = "async";
     if (i > 0){ f.setAttribute("aria-hidden", "true"); charBase.parentElement.appendChild(f); }
@@ -1079,7 +1095,7 @@ function setupPortada(){
     const fotos = [$("img", caja), ...PORTADA_FOTOS.map(n => {
       const img = new Image(1200, 800);
       img.alt = "";
-      img.src = `assets/img/burgers/portada/${n}.jpg`;   // alineadas con fotos/alinear_portada.py
+      img.src = `assets/img/burgers/portada/${n}.webp`;   // alineadas con fotos/alinear_portada.py
       caja.append(img);
       return img;
     })];
@@ -1114,6 +1130,7 @@ function init(){
   setupAparecer();
   setupFab();
   setupPortada();
+  setupFotosCerca();
 }
 
 document.addEventListener("DOMContentLoaded", init);
