@@ -13,11 +13,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../pedido/pedido.css?v=15" />
+  <link rel="stylesheet" href="../pedido/pedido.css?v=16" />
+  <script src="../idioma.js?v=1"></script>
 </head>
 <body>
   <header class="top">
     <span class="brand">TERRY'S BURGERS</span>
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <button type="button" data-idioma="es" lang="es" translate="no" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" lang="en" translate="no" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-idioma="ca" lang="ca" translate="no" aria-label="Català" aria-pressed="false">CAT</button>
+    </div>
     <span class="topBack mesaNombre"></span>
   </header>
 

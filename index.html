@@ -64,7 +64,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Roboto+Slab:wght@900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css?v=41" />
+  <script src="idioma.js?v=1"></script>
 </head>
 <body>
 
@@ -75,6 +76,12 @@
     <a class="brand" href="#home" aria-label="Ir al inicio">
       <span class="brand-title">TERRY'S BURGERS</span>
     </a>
+
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <button type="button" data-idioma="es" lang="es" translate="no" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" lang="en" translate="no" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-idioma="ca" lang="ca" translate="no" aria-label="Català" aria-pressed="false">CAT</button>
+    </div>
 
     <nav class="topnav" aria-label="Navegación">
       <a href="#productos" class="navlink">Productos</a>

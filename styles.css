@@ -91,6 +91,26 @@ code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Couri
   transform: translateY(-1px);
 }
 
+/* Idiomas: ES · EN · CAT */
+.idiomas{ display:flex; align-items:center; margin-left:auto; }
+.idiomas button{
+  min-width:34px; height:44px; padding:0 6px;
+  border:0; background:none; cursor:pointer;
+  font-family:inherit; font-size:12px; font-weight:600; letter-spacing:.06em;
+  color: var(--muted2); transition: color .18s ease;
+}
+.idiomas button:hover{ color: var(--fg); }
+.idiomas button[aria-pressed="true"]{ color: var(--fg); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+.brand-title, .navlink{ white-space:nowrap; }
+@media (min-width: 921px) and (max-width: 1120px){
+  .topnav{ gap:2px; }
+  .navlink{ padding:10px 8px; font-size:12px; }
+  .navlink--cta{ padding:10px 13px; }
+}
+@media (min-width: 921px) and (max-width: 990px){ .topbar{ gap:10px; } .navlink{ padding:10px 6px; font-size:11.5px; } }
+@media (max-width: 350px){ .brand-title{ font-size:17px; } .idiomas button{ min-width:30px; padding:0 4px; } }
+
 /* Burger icon button (mobile) */
 .burger{
   display:none;
