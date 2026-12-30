@@ -1114,21 +1114,6 @@ function setupPortada(){
   if (document.readyState === "complete") arrancar(); else window.addEventListener("load", arrancar);
 }
 
-/* Contacto: el mapa de Google se pone recién cuando lo piden (privacidad y menos peso) */
-function setupMapa(){
-  const btn = $("#mapVer");
-  btn?.addEventListener("click", () => {
-    const f = document.createElement("iframe");
-    f.className = "mapIframe";
-    f.title = "Terry's Burgers en Google Maps";
-    f.src = "https://maps.google.com/maps?q=41.3899569,2.1390489&hl=es&z=17&output=embed";
-    f.allowFullscreen = true;
-    f.referrerPolicy = "no-referrer-when-downgrade";
-    btn.replaceWith(f);
-    f.focus();
-  });
-}
-
 /* ------------------------------------------------------------------ */
 /* INIT                                                                 */
 /* ------------------------------------------------------------------ */
@@ -1146,7 +1131,6 @@ function init(){
   setupFab();
   setupPortada();
   setupFotosCerca();
-  setupMapa();
 }
 
 document.addEventListener("DOMContentLoaded", init);
