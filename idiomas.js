@@ -96,6 +96,8 @@ textos: [
 ["Bebidas Coca-Cola", "Coca-Cola soft drinks", "Begudes Coca-Cola"],
 ["Copa de vino", "Glass of wine", "Copa de vi"],
 ["Postres", "Desserts", "Postres"],
+["Pan con", "Bread with", "Pa amb"],
+["Contiene avellanas", "Contains hazelnuts", "Conté avellanes"],
 ["Frambuesas frescas bañadas en doble chocolate", "Fresh raspberries dipped in double chocolate", "Gerds frescos banyats en doble xocolata"],
 ["Chocolate blanco + chocolate con leche", "White chocolate + milk chocolate", "Xocolata blanca + xocolata amb llet"],
 ["Chocolate blanco + chocolate amargo", "White chocolate + dark chocolate", "Xocolata blanca + xocolata negra"],
@@ -104,7 +106,7 @@ textos: [
 
 /* ===== Delivery y take away ===== */
 ["Terry's en tu casa", "Terry's at home", "Terry's a casa teva"],
-["Pedí por tu app de siempre o hacé tu pedido para retirar en el local.", "Order on your usual app, or place an order to pick up at the restaurant.", "Demana per la teva app de sempre o fes la comanda per recollir-la al local."],
+["Hacé tu pedido para retirar en el local o pedilo por tu app de siempre.", "Place an order to pick up at the restaurant, or order on your usual app.", "Fes la comanda per recollir-la al local o demana per la teva app de sempre."],
 ["Delivery · te lo llevamos", "Delivery · we bring it to you", "Delivery · te'l portem"],
 ["Pedí desde casa", "Order from home", "Demana des de casa"],
 ["Pedir ahora →", "Order now →", "Demanar ara →"],
@@ -116,6 +118,8 @@ textos: [
 ["Escanear para pedir", "Scan to order", "Escaneja per demanar"],
 
 /* ===== Eventos ===== */
+["Eventos y catering · Terry's Burgers", "Events & catering · Terry's Burgers", "Esdeveniments i càtering · Terry's Burgers"],
+["Trabajá con nosotros · Terry's Burgers", "Work with us · Terry's Burgers", "Treballa amb nosaltres · Terry's Burgers"],
 ["Terry's para tu evento", "Terry's for your event", "Terry's per al teu esdeveniment"],
 ["Cumpleaños, cenas de empresa, partidos o una fiesta en tu casa: ponemos las burgers.", "Birthdays, company dinners, match nights or a party at home: we bring the burgers.", "Aniversaris, sopars d'empresa, partits o una festa a casa teva: nosaltres hi posem les burgers."],
 ["Catering", "Catering", "Càtering"],

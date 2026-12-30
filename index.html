@@ -64,8 +64,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Roboto+Slab:wght@900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=41" />
-  <script src="idioma.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=42" />
+  <script src="idioma.js?v=3"></script>
+  <script>/* Eventos y Trabajá con nosotros tienen página propia: los enlaces viejos con # siguen andando */
+    (h => { const a = { "#eventos": "eventos/", "#agenda": "eventos/#agenda", "#trabaja": "trabaja/" }[h]; if (a) location.replace(a); })(location.hash);</script>
 </head>
 <body>
 
@@ -87,8 +89,9 @@
       <a href="#productos" class="navlink">Productos</a>
       <a href="#carta" class="navlink">Carta</a>
       <a href="#pedir" class="navlink">Delivery &amp; Take away</a>
-      <a href="#eventos" class="navlink">Eventos</a>
+      <a href="eventos/" class="navlink">Eventos</a>
       <a href="#historia" class="navlink">Historia</a>
+      <a href="trabaja/" class="navlink">Trabajá con nosotros</a>
       <a href="#contacto" class="navlink">Contacto</a>
       <a href="#reservas" class="navlink navlink--cta">Reservar</a>
     </nav>
@@ -103,9 +106,9 @@
     <a href="#productos" class="mLink">Productos</a>
     <a href="#carta" class="mLink">Carta</a>
     <a href="#pedir" class="mLink">Delivery &amp; Take away</a>
-    <a href="#eventos" class="mLink">Eventos</a>
+    <a href="eventos/" class="mLink">Eventos</a>
     <a href="#historia" class="mLink">Historia</a>
-    <a href="#trabaja" class="mLink">Trabajá con nosotros</a>
+    <a href="trabaja/" class="mLink">Trabajá con nosotros</a>
     <a href="#contacto" class="mLink">Contacto</a>
     <a href="#reservas" class="mLink">Reservar mesa</a>
   </div>
@@ -393,6 +396,14 @@
                 <ul class="menu-list">
                   <li class="menu-item menu-item--postre">
                     <div class="menu-item-left">
+                      <span class="menu-item-name">Pan con <img class="menu-nutella" src="assets/img/carta/nutella.webp" alt="Nutella" width="348" height="85"></span>
+                      <span class="menu-item-desc">Contiene avellanas</span>
+                      <span class="menu-al" role="img" aria-label="Contiene: gluten, lácteos, soja" title="Contiene: gluten, lácteos, soja"><img class="al-ic" src="assets/img/carta/al-gluten.png?v=2" alt="" title="Gluten" width="14" height="14" loading="lazy"><img class="al-ic" src="assets/img/carta/al-lacteos.png?v=2" alt="" title="Lácteos" width="14" height="14" loading="lazy"><img class="al-ic" src="assets/img/carta/al-soja.png?v=2" alt="" title="Soja" width="14" height="14" loading="lazy"></span>
+                    </div>
+                    <div class="menu-item-price-single">3,90</div>
+                  </li>
+                  <li class="menu-item menu-item--postre">
+                    <div class="menu-item-left">
                       <span class="menu-item-name">Franui <span class="menu-item-badge">®</span></span>
                       <span class="menu-item-desc">Frambuesas frescas bañadas en doble chocolate</span>
                       <span class="menu-item-desc">Chocolate blanco + chocolate con leche</span>
@@ -423,8 +434,27 @@
           <span class="prod-eyebrow-rule"></span>
         </div>
         <h2 class="h2">Terry's en tu casa</h2>
-        <p class="muted sectionLead">Pedí por tu app de siempre o hacé tu pedido para retirar en el local.</p>
+        <p class="muted sectionLead">Hacé tu pedido para retirar en el local o pedilo por tu app de siempre.</p>
         <div class="pedidosLayout">
+
+        <!-- Take away -->
+        <div class="pedidosGroup">
+          <div class="pedidosGroupLabel">Take away · pasá a buscarlo</div>
+          <div class="card takeAway">
+            <div class="takeAwayContent">
+              <div class="takeAwayInfo">
+                <div class="linkTitle">Retirá en el local</div>
+                <p class="muted">Hacé tu pedido online y pasá a buscarlo por Taquígraf Garriga 143. Sin esperas, sin colas.</p>
+                <p class="small">Mediodía 13:00–15:30 · Noche 20:00–23:00 · todos los días</p>
+                <a class="pill pill--solid small" href="pedido/">Pedir Take Away →</a>
+              </div>
+              <div class="takeAwayQRWrap">
+                <div id="qrCanvas"></div>
+                <div class="qrLabel">Escanear para pedir</div>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- Delivery apps -->
         <div class="pedidosGroup">
@@ -486,122 +516,6 @@
           </div>
         </div>
 
-        <!-- Take away -->
-        <div class="pedidosGroup">
-          <div class="pedidosGroupLabel">Take away · pasá a buscarlo</div>
-          <div class="card takeAway">
-            <div class="takeAwayContent">
-              <div class="takeAwayInfo">
-                <div class="linkTitle">Retirá en el local</div>
-                <p class="muted">Hacé tu pedido online y pasá a buscarlo por Taquígraf Garriga 143. Sin esperas, sin colas.</p>
-                <p class="small">Mediodía 13:00–15:30 · Noche 20:00–23:00 · todos los días</p>
-                <a class="pill small" href="pedido/">Pedir Take Away →</a>
-              </div>
-              <div class="takeAwayQRWrap">
-                <div id="qrCanvas"></div>
-                <div class="qrLabel">Escanear para pedir</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- EVENTOS -->
-    <section id="eventos" class="section section--auto" data-route="eventos">
-      <div class="wrap">
-        <div class="prod-eyebrow">
-          <span class="prod-eyebrow-text">Eventos</span>
-          <span class="prod-eyebrow-rule"></span>
-        </div>
-        <h2 class="h2">Terry's para tu evento</h2>
-        <p class="muted sectionLead">Cumpleaños, cenas de empresa, partidos o una fiesta en tu casa: ponemos las burgers.</p>
-
-        <div class="grid3 evCards">
-          <button type="button" class="card evCard" data-ev="privado">
-            <span class="evNum">01</span>
-            <span class="linkTitle">Eventos privados</span>
-            <span class="muted">Reservá el local o una zona para tu grupo, con menú cerrado a medida.</span>
-            <span class="evGo">Consultar →</span>
-          </button>
-          <a class="card evCard" href="#agenda">
-            <span class="evNum">02</span>
-            <span class="linkTitle">Agenda</span>
-            <span class="muted">Partidos, noches especiales y fechas temáticas en el local.</span>
-            <span class="evGo">Ver fechas →</span>
-          </a>
-          <button type="button" class="card evCard" data-ev="catering">
-            <span class="evNum">03</span>
-            <span class="linkTitle">Catering</span>
-            <span class="muted">Llevamos Terry's a tu oficina, fiesta o evento en Barcelona.</span>
-            <span class="evGo">Pedir presupuesto →</span>
-          </button>
-        </div>
-
-        <div class="evGrid">
-          <div id="agenda" class="evAgenda">
-            <div class="pedidosGroupLabel">Próximas fechas</div>
-            <ul id="agendaList" class="agendaList">
-              <li class="agendaEmpty muted">Cargando agenda…</li>
-            </ul>
-          </div>
-
-          <div class="card" id="evFormCard">
-            <h3 class="h4 joinFormTitle">Contanos tu evento</h3>
-            <form id="evForm" class="joinFormEl" novalidate>
-              <div class="formGroup">
-                <label class="formLabel" for="evTipo">Tipo</label>
-                <select class="formInput formSelect" id="evTipo" name="tipo" required>
-                  <option value="privado">Evento privado en el local</option>
-                  <option value="catering">Catering fuera del local</option>
-                  <option value="otro">Otra cosa</option>
-                </select>
-              </div>
-              <div class="formRow2">
-                <div class="formGroup">
-                  <label class="formLabel" for="evNombre">Nombre</label>
-                  <input class="formInput" id="evNombre" type="text" name="nombre" autocomplete="name" maxlength="80" placeholder="Tu nombre o empresa" required />
-                </div>
-                <div class="formGroup">
-                  <label class="formLabel" for="evTel">Teléfono / WhatsApp</label>
-                  <input class="formInput" id="evTel" type="tel" name="telefono" autocomplete="tel" maxlength="30" placeholder="+34 600 000 000" required />
-                </div>
-              </div>
-              <div class="formRow3">
-                <div class="formGroup">
-                  <label class="formLabel" for="evFecha">Fecha <span class="optional">(aprox.)</span></label>
-                  <input class="formInput" id="evFecha" type="date" name="fecha" />
-                </div>
-                <div class="formGroup">
-                  <label class="formLabel" for="evPersonas">Personas</label>
-                  <input class="formInput" id="evPersonas" type="number" name="personas" min="1" max="1000" inputmode="numeric" placeholder="30" />
-                </div>
-                <div class="formGroup">
-                  <label class="formLabel" for="evEmail">Email <span class="optional">(opc.)</span></label>
-                  <input class="formInput" id="evEmail" type="email" name="email" autocomplete="email" maxlength="120" placeholder="tu@email.com" />
-                </div>
-              </div>
-              <div class="formGroup">
-                <label class="formLabel" for="evMensaje">Contanos un poco más</label>
-                <textarea class="formInput formTextarea" id="evMensaje" name="mensaje" maxlength="1500" rows="3" placeholder="Qué festejan, horario, presupuesto, si necesitan algo especial…"></textarea>
-              </div>
-              <div class="hp" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
-              <label class="check">
-                <input type="checkbox" name="acepto" required />
-                <span>Acepto que Terry's use estos datos solo para responder mi consulta. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</span>
-              </label>
-              <button type="submit" class="pill pill--solid joinSubmit">Enviar consulta →</button>
-              <p class="formMsg" role="status" aria-live="polite"></p>
-            </form>
-            <div class="joinSuccess" data-success hidden>
-              <div class="joinSuccessIcon">✓</div>
-              <div class="h4">¡Consulta enviada!</div>
-              <p class="muted">Te escribimos en las próximas 48 horas con una propuesta.</p>
-              <button type="button" class="pill ghost small" data-otra>Enviar otra</button>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -669,89 +583,6 @@
           "Más que hamburguesas: una historia hecha de familia, barrio y pasión."
         </blockquote>
 
-      </div>
-    </section>
-
-    <!-- TRABAJA CON NOSOTROS -->
-    <section id="trabaja" class="section" data-route="trabaja">
-      <div class="wrap">
-
-        <div class="joinHeader">
-          <span class="eyebrow">Únete al equipo</span>
-          <h2 class="h2">Trabaja con nosotros</h2>
-        </div>
-
-        <div class="joinGrid">
-
-          <!-- Posiciones abiertas -->
-          <div class="joinPositions">
-            <div class="joinPositionsTitle">Posiciones abiertas</div>
-            <div class="joinPositionItem">
-              <span>Cocina</span>
-              <span class="joinBadge">Disponible</span>
-            </div>
-            <div class="joinPositionItem">
-              <span>Sala &amp; Atención</span>
-              <span class="joinBadge">Disponible</span>
-            </div>
-            <div class="joinPositionItem">
-              <span>Delivery</span>
-              <span class="joinBadge">Disponible</span>
-            </div>
-          </div>
-
-          <!-- Formulario -->
-          <div class="card joinCard">
-            <div id="joinFormWrap">
-              <h3 class="h4 joinFormTitle">Envianos tu CV</h3>
-
-              <form id="joinFormEl" class="joinFormEl" novalidate>
-                <div class="formGroup">
-                  <label class="formLabel" for="joinNombre">Nombre completo</label>
-                  <input class="formInput" id="joinNombre" type="text" name="nombre" placeholder="Tu nombre" required />
-                </div>
-
-                <div class="formGroup">
-                  <label class="formLabel" for="joinEmail">Email</label>
-                  <input class="formInput" id="joinEmail" type="email" name="email" placeholder="tu@email.com" required />
-                </div>
-
-                <div class="formGroup">
-                  <label class="formLabel" for="joinPuesto">¿Qué posición te interesa?</label>
-                  <select class="formInput formSelect" id="joinPuesto" name="puesto">
-                    <option value="">Seleccioná una opción</option>
-                    <option value="cocina">Cocina</option>
-                    <option value="sala">Sala / Atención al cliente</option>
-                    <option value="delivery">Delivery</option>
-                    <option value="otro">Otro</option>
-                  </select>
-                </div>
-
-                <div class="formGroup">
-                  <label class="formLabel" for="joinMensaje">Mensaje (opcional)</label>
-                  <textarea class="formInput formTextarea" id="joinMensaje" name="mensaje" placeholder="Contanos un poco sobre vos, tu experiencia y por qué querés ser parte..." rows="3"></textarea>
-                </div>
-
-                <p class="note">Al tocar el botón se abre tu correo con los datos cargados: adjuntá tu CV y envialo. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</p>
-
-                <button type="submit" class="pill pill--solid joinSubmit">Preparar mail con mi candidatura →</button>
-              </form>
-            </div>
-
-            <!-- Éxito -->
-            <div id="joinSuccess" class="joinSuccess" hidden>
-              <div class="joinSuccessIcon">✓</div>
-              <div class="h4">¡Ya casi!</div>
-              <p class="muted">Se abrió tu correo con los datos cargados: adjuntá el CV y mandalo. Si no se abrió, escribinos a info@terrysburgers.com.</p>
-            </div>
-
-            <div class="note joinNote">
-              También podés escribirnos directamente a
-              <a href="mailto:info@terrysburgers.com" class="mailLink">info@terrysburgers.com</a>
-            </div>
-          </div>
-
-        </div>
       </div>
     </section>
 
@@ -903,9 +734,9 @@
             <a href="#productos">Productos</a>
             <a href="#carta">Carta</a>
             <a href="#pedir">Delivery &amp; Take away</a>
-            <a href="#eventos">Eventos</a>
+            <a href="eventos/">Eventos</a>
             <a href="#historia">Historia</a>
-            <a href="#trabaja">Trabajá con nosotros</a>
+            <a href="trabaja/">Trabajá con nosotros</a>
             <a href="#contacto">Contacto</a>
             <a href="#reservas">Reservas</a>
             <a href="https://www.instagram.com/terrysburgers.bcn/" target="_blank" rel="noopener">Instagram</a>
@@ -935,7 +766,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="visitas.js?v=1"></script>
-  <script src="app.js?v=26"></script>
+  <script src="visitas.js?v=2"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

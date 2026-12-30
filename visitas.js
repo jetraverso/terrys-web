@@ -21,7 +21,8 @@
 
   const URL_RPC = "https://cgkpklimplpedgxbgzvu.supabase.co/rest/v1/rpc/web_visita";
   const KEY = "sb_publishable_yG1hrdoynoxBBYh9LX7QpA_we_bb_qC";
-  const pag = window.TERRAZA ? "terraza" : /^\/pedido/.test(location.pathname) ? "pedido" : "inicio";
+  const pag = window.TERRAZA ? "terraza" : (location.pathname.match(/^\/(pedido|eventos|trabaja)\//) || [])[1] || "inicio";
+  const PASOS = pag === "pedido" || pag === "terraza";       // el pedido va por pasos; el resto, por secciones
   const casa = h => h.replace(/^www\./, "").toLowerCase();
   function origen(){
     if (/Instagram/.test(ua)) return "instagram.com";     // las apps no siempre dicen de dónde vienen
@@ -56,18 +57,18 @@
   let activo = Date.now();
   ["pointerdown", "pointermove", "keydown", "touchmove", "wheel"].forEach(e => addEventListener(e, () => { activo = Date.now(); }, { passive: true }));
   document.addEventListener("scroll", () => { activo = Date.now(); }, { passive: true, capture: true });
-  const bloques = [...document.querySelectorAll(pag === "inicio" ? "main > section[id]" : ".step[id]")];
+  const bloques = [...document.querySelectorAll(PASOS ? ".step[id]" : "main > section[id]")];
   setInterval(() => {
     if (document.visibilityState !== "visible" || Date.now() - activo > 30000) return;
     v.seg++;
     const medio = innerHeight / 2;
-    const b = bloques.find(x => { if (x.hidden) return false; const r = x.getBoundingClientRect(); return r.height && (pag !== "inicio" || (r.top <= medio && r.bottom > medio)); });
+    const b = bloques.find(x => { if (x.hidden) return false; const r = x.getBoundingClientRect(); return r.height && (PASOS || (r.top <= medio && r.bottom > medio)); });
     if (b){ v.sec[b.id] = (v.sec[b.id] || 0) + 1; v.ult = b.id; }
   }, 1000);
 
   /* Toques que importan */
-  const LINKS = [[/^#reservas$/, "reservar"], [/(^|\/)pedido\/?$/, "pedido"], [/glovoapp/, "glovo"], [/ubereats/, "ubereats"], [/just-eat/, "justeat"],
-    [/^tel:/, "llamar"], [/^mailto:/, "mail"], [/maps\./, "mapa"], [/instagram\.com/, "instagram"], [/^#carta$/, "ver-carta"], [/^#eventos$/, "ver-eventos"]];
+  const LINKS = [[/^(\.\.\/)?#reservas$/, "reservar"], [/(^|\/)pedido\/?$/, "pedido"], [/glovoapp/, "glovo"], [/ubereats/, "ubereats"], [/just-eat/, "justeat"],
+    [/^tel:/, "llamar"], [/^mailto:/, "mail"], [/maps\./, "mapa"], [/instagram\.com/, "instagram"], [/^(\.\.\/)?#carta$/, "ver-carta"], [/^(\.\.\/)?eventos\/$/, "ver-eventos"]];
   addEventListener("click", e => {
     const a = e.target.closest?.("a[href]"), t = e.target.closest?.(".prod-tab"), ev = e.target.closest?.("[data-ev]");
     if (a){ const h = a.getAttribute("href"), l = LINKS.find(([r]) => r.test(h)); if (l) sumar(l[1]); if (l && !h.startsWith("#")) mandar(); }

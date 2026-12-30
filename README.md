@@ -9,6 +9,8 @@ y catering) · Trabajá con nosotros · Contacto.
 ## Archivos
 
 - `index.html` — toda la página (incluye metadatos para Google y redes).
+- `eventos/` y `trabaja/` — páginas propias de Eventos y Trabajá con nosotros (mismo encabezado, pie, `styles.css`
+  y `app.js` que la portada: si cambia el menú, cambiarlo en las tres).
 - `styles.css` — estilos (blanco y negro, Bernard MT Condensed + Montserrat).
 - `app.js` — interacción. Arriba de todo en la parte **CONFIGURACIÓN** están la conexión a Supabase,
   los turnos con reserva y el máximo de personas.

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Trabajá con nosotros · Terry's Burgers</title>
+  <meta name="description" content="Trabajá en Terry's Burgers, en Les Corts, Barcelona: cocina, sala y delivery. Envianos tu CV." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://terrysburgers.com/trabaja/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icono/icono-192.png" />
+  <link rel="apple-touch-icon" href="/assets/img/icono/icono-180.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Terry's Burgers" />
+  <meta property="og:url" content="https://terrysburgers.com/trabaja/" />
+  <meta property="og:title" content="Trabajá con nosotros · Terry's Burgers" />
+  <meta property="og:description" content="Trabajá en Terry's Burgers, en Les Corts, Barcelona: cocina, sala y delivery. Envianos tu CV." />
+  <meta property="og:image" content="https://terrysburgers.com/assets/img/local.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=42" />
+  <script src="../idioma.js?v=3"></script>
+</head>
+<body>
+
+  <div id="grain" aria-hidden="true"></div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Ir al inicio">
+      <span class="brand-title">TERRY'S BURGERS</span>
+    </a>
+
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <button type="button" data-idioma="es" lang="es" translate="no" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" lang="en" translate="no" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-idioma="ca" lang="ca" translate="no" aria-label="Català" aria-pressed="false">CAT</button>
+    </div>
+
+    <nav class="topnav" aria-label="Navegación">
+      <a href="../#productos" class="navlink">Productos</a>
+      <a href="../#carta" class="navlink">Carta</a>
+      <a href="../#pedir" class="navlink">Delivery &amp; Take away</a>
+      <a href="../eventos/" class="navlink">Eventos</a>
+      <a href="../#historia" class="navlink">Historia</a>
+      <a href="#trabaja" aria-current="page" class="navlink">Trabajá con nosotros</a>
+      <a href="../#contacto" class="navlink">Contacto</a>
+      <a href="../#reservas" class="navlink navlink--cta">Reservar</a>
+    </nav>
+
+    <button class="burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="mobileMenu" hidden>
+    <a href="../#productos" class="mLink">Productos</a>
+    <a href="../#carta" class="mLink">Carta</a>
+    <a href="../#pedir" class="mLink">Delivery &amp; Take away</a>
+    <a href="../eventos/" class="mLink">Eventos</a>
+    <a href="../#historia" class="mLink">Historia</a>
+    <a href="#trabaja" aria-current="page" class="mLink">Trabajá con nosotros</a>
+    <a href="../#contacto" class="mLink">Contacto</a>
+    <a href="../#reservas" class="mLink">Reservar mesa</a>
+  </div>
+
+  <main id="app" class="app">
+
+    <!-- TRABAJA CON NOSOTROS -->
+    <section id="trabaja" class="section" data-route="trabaja">
+      <div class="wrap">
+
+        <div class="joinHeader">
+          <span class="eyebrow">Únete al equipo</span>
+          <h1 class="h2">Trabaja con nosotros</h1>
+        </div>
+
+        <div class="joinGrid">
+
+          <!-- Posiciones abiertas -->
+          <div class="joinPositions">
+            <div class="joinPositionsTitle">Posiciones abiertas</div>
+            <div class="joinPositionItem">
+              <span>Cocina</span>
+              <span class="joinBadge">Disponible</span>
+            </div>
+            <div class="joinPositionItem">
+              <span>Sala &amp; Atención</span>
+              <span class="joinBadge">Disponible</span>
+            </div>
+            <div class="joinPositionItem">
+              <span>Delivery</span>
+              <span class="joinBadge">Disponible</span>
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <div class="card joinCard">
+            <div id="joinFormWrap">
+              <h3 class="h4 joinFormTitle">Envianos tu CV</h3>
+
+              <form id="joinFormEl" class="joinFormEl" novalidate>
+                <div class="formGroup">
+                  <label class="formLabel" for="joinNombre">Nombre completo</label>
+                  <input class="formInput" id="joinNombre" type="text" name="nombre" placeholder="Tu nombre" required />
+                </div>
+
+                <div class="formGroup">
+                  <label class="formLabel" for="joinEmail">Email</label>
+                  <input class="formInput" id="joinEmail" type="email" name="email" placeholder="tu@email.com" required />
+                </div>
+
+                <div class="formGroup">
+                  <label class="formLabel" for="joinPuesto">¿Qué posición te interesa?</label>
+                  <select class="formInput formSelect" id="joinPuesto" name="puesto">
+                    <option value="">Seleccioná una opción</option>
+                    <option value="cocina">Cocina</option>
+                    <option value="sala">Sala / Atención al cliente</option>
+                    <option value="delivery">Delivery</option>
+                    <option value="otro">Otro</option>
+                  </select>
+                </div>
+
+                <div class="formGroup">
+                  <label class="formLabel" for="joinMensaje">Mensaje (opcional)</label>
+                  <textarea class="formInput formTextarea" id="joinMensaje" name="mensaje" placeholder="Contanos un poco sobre vos, tu experiencia y por qué querés ser parte..." rows="3"></textarea>
+                </div>
+
+                <p class="note">Al tocar el botón se abre tu correo con los datos cargados: adjuntá tu CV y envialo. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</p>
+
+                <button type="submit" class="pill pill--solid joinSubmit">Preparar mail con mi candidatura →</button>
+              </form>
+            </div>
+
+            <!-- Éxito -->
+            <div id="joinSuccess" class="joinSuccess" hidden>
+              <div class="joinSuccessIcon">✓</div>
+              <div class="h4">¡Ya casi!</div>
+              <p class="muted">Se abrió tu correo con los datos cargados: adjuntá el CV y mandalo. Si no se abrió, escribinos a info@terrysburgers.com.</p>
+            </div>
+
+            <div class="note joinNote">
+              También podés escribirnos directamente a
+              <a href="mailto:info@terrysburgers.com" class="mailLink">info@terrysburgers.com</a>
+            </div>
+          </div>
+
+        </div>
+
+        <footer class="footer">
+          <nav class="footerNav" aria-label="Más enlaces">
+            <a href="../#productos">Productos</a>
+            <a href="../#carta">Carta</a>
+            <a href="../#pedir">Delivery &amp; Take away</a>
+            <a href="../eventos/">Eventos</a>
+            <a href="../#historia">Historia</a>
+            <a href="#trabaja" aria-current="page">Trabajá con nosotros</a>
+            <a href="../#contacto">Contacto</a>
+            <a href="../#reservas">Reservas</a>
+            <a href="https://www.instagram.com/terrysburgers.bcn/" target="_blank" rel="noopener">Instagram</a>
+            <a href="/privacidad/">Privacidad</a>
+            <a href="/aviso-legal/">Aviso legal</a>
+          </nav>
+          <div class="muted">© <span id="year"></span> Terry's Burgers · Made in Argentina · Barcelona<br><small>Contamos las visitas de forma anónima, sin cookies.</small></div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../visitas.js?v=2"></script>
+  <script src="../app.js?v=27"></script>
+</body>
+</html>

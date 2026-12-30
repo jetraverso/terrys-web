@@ -2,25 +2,190 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- terrysburgers.com/eventos → sección Eventos de la portada.
-       Dirección sin "#" para Instagram y otros sitios que lo rompen (%23). -->
-  <title>Eventos · Terry's Burgers</title>
-  <meta name="robots" content="noindex" />
-  <meta name="description" content="Eventos privados, agenda y catering de Terry's Burgers en Les Corts, Barcelona." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Eventos y catering · Terry's Burgers</title>
+  <meta name="description" content="Eventos privados, catering y agenda de Terry's Burgers en Les Corts, Barcelona: cumpleaños, cenas de empresa y fiestas con smash burgers." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="canonical" href="https://terrysburgers.com/eventos/" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icono/icono-192.png" />
+  <link rel="apple-touch-icon" href="/assets/img/icono/icono-180.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Terry's Burgers" />
   <meta property="og:url" content="https://terrysburgers.com/eventos/" />
-  <meta property="og:title" content="Eventos · Terry's Burgers" />
-  <meta property="og:description" content="Cumpleaños, eventos privados y catering de smash burgers en Les Corts, Barcelona." />
+  <meta property="og:title" content="Eventos y catering · Terry's Burgers" />
+  <meta property="og:description" content="Eventos privados, catering y agenda de Terry's Burgers en Les Corts, Barcelona: cumpleaños, cenas de empresa y fiestas con smash burgers." />
   <meta property="og:image" content="https://terrysburgers.com/assets/img/local.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <meta http-equiv="refresh" content="0; url=/#eventos" />
-  <script>var q = new URLSearchParams(location.search); try { q.set("o", new URL(document.referrer).hostname); } catch (e) {} location.replace("/" + (String(q) ? "?" + q : "") + "#eventos");</script>
-  <style>body{margin:0;background:#0a0a0a;color:#f5f5f5;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:inherit}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=42" />
+  <script src="../idioma.js?v=3"></script>
 </head>
 <body>
-  <p><a href="/#eventos">Ir a eventos de Terry's Burgers</a></p>
+
+  <div id="grain" aria-hidden="true"></div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Ir al inicio">
+      <span class="brand-title">TERRY'S BURGERS</span>
+    </a>
+
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <button type="button" data-idioma="es" lang="es" translate="no" aria-label="Español" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" lang="en" translate="no" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-idioma="ca" lang="ca" translate="no" aria-label="Català" aria-pressed="false">CAT</button>
+    </div>
+
+    <nav class="topnav" aria-label="Navegación">
+      <a href="../#productos" class="navlink">Productos</a>
+      <a href="../#carta" class="navlink">Carta</a>
+      <a href="../#pedir" class="navlink">Delivery &amp; Take away</a>
+      <a href="#eventos" aria-current="page" class="navlink">Eventos</a>
+      <a href="../#historia" class="navlink">Historia</a>
+      <a href="../trabaja/" class="navlink">Trabajá con nosotros</a>
+      <a href="../#contacto" class="navlink">Contacto</a>
+      <a href="../#reservas" class="navlink navlink--cta">Reservar</a>
+    </nav>
+
+    <button class="burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu" class="mobileMenu" hidden>
+    <a href="../#productos" class="mLink">Productos</a>
+    <a href="../#carta" class="mLink">Carta</a>
+    <a href="../#pedir" class="mLink">Delivery &amp; Take away</a>
+    <a href="#eventos" aria-current="page" class="mLink">Eventos</a>
+    <a href="../#historia" class="mLink">Historia</a>
+    <a href="../trabaja/" class="mLink">Trabajá con nosotros</a>
+    <a href="../#contacto" class="mLink">Contacto</a>
+    <a href="../#reservas" class="mLink">Reservar mesa</a>
+  </div>
+
+  <main id="app" class="app">
+
+    <!-- EVENTOS -->
+    <section id="eventos" class="section section--auto" data-route="eventos">
+      <div class="wrap">
+        <div class="prod-eyebrow">
+          <span class="prod-eyebrow-text">Eventos</span>
+          <span class="prod-eyebrow-rule"></span>
+        </div>
+        <h1 class="h2">Terry's para tu evento</h1>
+        <p class="muted sectionLead">Cumpleaños, cenas de empresa, partidos o una fiesta en tu casa: ponemos las burgers.</p>
+
+        <div class="grid3 evCards">
+          <button type="button" class="card evCard" data-ev="privado">
+            <span class="evNum">01</span>
+            <span class="linkTitle">Eventos privados</span>
+            <span class="muted">Reservá el local o una zona para tu grupo, con menú cerrado a medida.</span>
+            <span class="evGo">Consultar →</span>
+          </button>
+          <a class="card evCard" href="#agenda">
+            <span class="evNum">02</span>
+            <span class="linkTitle">Agenda</span>
+            <span class="muted">Partidos, noches especiales y fechas temáticas en el local.</span>
+            <span class="evGo">Ver fechas →</span>
+          </a>
+          <button type="button" class="card evCard" data-ev="catering">
+            <span class="evNum">03</span>
+            <span class="linkTitle">Catering</span>
+            <span class="muted">Llevamos Terry's a tu oficina, fiesta o evento en Barcelona.</span>
+            <span class="evGo">Pedir presupuesto →</span>
+          </button>
+        </div>
+
+        <div class="evGrid">
+          <div id="agenda" class="evAgenda">
+            <div class="pedidosGroupLabel">Próximas fechas</div>
+            <ul id="agendaList" class="agendaList">
+              <li class="agendaEmpty muted">Cargando agenda…</li>
+            </ul>
+          </div>
+
+          <div class="card" id="evFormCard">
+            <h3 class="h4 joinFormTitle">Contanos tu evento</h3>
+            <form id="evForm" class="joinFormEl" novalidate>
+              <div class="formGroup">
+                <label class="formLabel" for="evTipo">Tipo</label>
+                <select class="formInput formSelect" id="evTipo" name="tipo" required>
+                  <option value="privado">Evento privado en el local</option>
+                  <option value="catering">Catering fuera del local</option>
+                  <option value="otro">Otra cosa</option>
+                </select>
+              </div>
+              <div class="formRow2">
+                <div class="formGroup">
+                  <label class="formLabel" for="evNombre">Nombre</label>
+                  <input class="formInput" id="evNombre" type="text" name="nombre" autocomplete="name" maxlength="80" placeholder="Tu nombre o empresa" required />
+                </div>
+                <div class="formGroup">
+                  <label class="formLabel" for="evTel">Teléfono / WhatsApp</label>
+                  <input class="formInput" id="evTel" type="tel" name="telefono" autocomplete="tel" maxlength="30" placeholder="+34 600 000 000" required />
+                </div>
+              </div>
+              <div class="formRow3">
+                <div class="formGroup">
+                  <label class="formLabel" for="evFecha">Fecha <span class="optional">(aprox.)</span></label>
+                  <input class="formInput" id="evFecha" type="date" name="fecha" />
+                </div>
+                <div class="formGroup">
+                  <label class="formLabel" for="evPersonas">Personas</label>
+                  <input class="formInput" id="evPersonas" type="number" name="personas" min="1" max="1000" inputmode="numeric" placeholder="30" />
+                </div>
+                <div class="formGroup">
+                  <label class="formLabel" for="evEmail">Email <span class="optional">(opc.)</span></label>
+                  <input class="formInput" id="evEmail" type="email" name="email" autocomplete="email" maxlength="120" placeholder="tu@email.com" />
+                </div>
+              </div>
+              <div class="formGroup">
+                <label class="formLabel" for="evMensaje">Contanos un poco más</label>
+                <textarea class="formInput formTextarea" id="evMensaje" name="mensaje" maxlength="1500" rows="3" placeholder="Qué festejan, horario, presupuesto, si necesitan algo especial…"></textarea>
+              </div>
+              <div class="hp" aria-hidden="true"><label>Web <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
+              <label class="check">
+                <input type="checkbox" name="acepto" required />
+                <span>Acepto que Terry's use estos datos solo para responder mi consulta. <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a>.</span>
+              </label>
+              <button type="submit" class="pill pill--solid joinSubmit">Enviar consulta →</button>
+              <p class="formMsg" role="status" aria-live="polite"></p>
+            </form>
+            <div class="joinSuccess" data-success hidden>
+              <div class="joinSuccessIcon">✓</div>
+              <div class="h4">¡Consulta enviada!</div>
+              <p class="muted">Te escribimos en las próximas 48 horas con una propuesta.</p>
+              <button type="button" class="pill ghost small" data-otra>Enviar otra</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <nav class="footerNav" aria-label="Más enlaces">
+            <a href="../#productos">Productos</a>
+            <a href="../#carta">Carta</a>
+            <a href="../#pedir">Delivery &amp; Take away</a>
+            <a href="#eventos" aria-current="page">Eventos</a>
+            <a href="../#historia">Historia</a>
+            <a href="../trabaja/">Trabajá con nosotros</a>
+            <a href="../#contacto">Contacto</a>
+            <a href="../#reservas">Reservas</a>
+            <a href="https://www.instagram.com/terrysburgers.bcn/" target="_blank" rel="noopener">Instagram</a>
+            <a href="/privacidad/">Privacidad</a>
+            <a href="/aviso-legal/">Aviso legal</a>
+          </nav>
+          <div class="muted">© <span id="year"></span> Terry's Burgers · Made in Argentina · Barcelona<br><small>Contamos las visitas de forma anónima, sin cookies.</small></div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../visitas.js?v=2"></script>
+  <script src="../app.js?v=27"></script>
 </body>
 </html>

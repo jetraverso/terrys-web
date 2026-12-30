@@ -103,12 +103,14 @@ code{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Couri
 .idiomas button[aria-pressed="true"]{ color: var(--fg); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
 .brand-title, .navlink{ white-space:nowrap; }
-@media (min-width: 921px) and (max-width: 1120px){
+/* pantallas medianas: no entra todo el menú, va el botón de las 2 líneas */
+@media (max-width: 1130px){ .topnav{ display:none !important; } .burger{ display:flex !important; } }
+.navlink[aria-current]{ color: var(--fg); }
+@media (min-width: 1131px) and (max-width: 1290px){
   .topnav{ gap:2px; }
   .navlink{ padding:10px 8px; font-size:12px; }
   .navlink--cta{ padding:10px 13px; }
 }
-@media (min-width: 921px) and (max-width: 990px){ .topbar{ gap:10px; } .navlink{ padding:10px 6px; font-size:11.5px; } }
 @media (max-width: 350px){ .brand-title{ font-size:17px; } .idiomas button{ min-width:30px; padding:0 4px; } }
 
 /* Burger icon button (mobile) */
@@ -2717,3 +2719,10 @@ html{ overflow-x: clip; }
 
 /* Enlaces a privacidad en los formularios */
 .joinFormEl label a, .joinFormEl .note a{ color: inherit; text-underline-offset: 3px; }
+
+/* Take away primero: en ordenador, botón a su ancho */
+@media (min-width: 621px){ .takeAwayInfo .pill{ align-self: flex-start; } }
+
+/* Pan con Nutella: la «n» del logo mide lo mismo que las mayúsculas y se apoya en su línea;
+   la t y las l sobresalen por arriba. El transform evita el redondeo a píxel entero */
+.menu-nutella{ height: .94em; width: auto; display: inline-block; vertical-align: baseline; margin-left: .06em; transform: translateY(.03em); }
